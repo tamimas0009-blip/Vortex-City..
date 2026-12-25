@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex City RP | قوانين ودستور السيرفر</title>
+    <!-- تحميل خط Cairo و Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل مكتبة FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        vortex: {
+                            bg: '#08090e',
+                            card: '#11131f',
+                            border: '#1f2336',
+                            purple: '#8b5cf6',
+                            cyan: '#06b6d4',
+                            pink: '#ec4899'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#08090e] text-slate-200 font-cairo antialiased selection:bg-purple-600 selection:text-white overflow-x-hidden">
+
+    <!-- خلفية ضبابية مضيئة (Cyberpunk Glow Effects) -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 bg-cyan-500/15 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute -bottom-40 right-1/4 w-96 h-96 bg-purple-800/15 rounded-full blur-[130px]"></div>
+        <!-- شبكة خلفية خفيفة -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f233622_1px,transparent_1px),linear-gradient(to_bottom,#1f233622_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    </div>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 bg-[#131626]/95 backdrop-blur-md border border-cyan-500/50 text-white px-5 py-3.5 rounded-2xl shadow-[0_0_25px_rgba(6,182,212,0.3)]">
+            <div class="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <p id="toast-title" class="font-bold text-sm">تم النسخ بنجاح!</p>
+                <p id="toast-desc" class="text-xs text-slate-400">تم نسخ النص إلى الحافظة</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="sticky top-0 z-40 bg-[#08090e]/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار (Brand Logo) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-purple-600 to-cyan-500 p-[2px] shadow-[0_0_20px_rgba(139,92,246,0.4)] group-hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] transition-all duration-300">
+                        <div class="w-full h-full bg-[#0b0d15] rounded-[10px] flex items-center justify-center">
+                            <!-- أيقونة SVG مخصصة للسيرفر -->
+                            <svg class="w-6 h-6 text-cyan-400 group-hover:rotate-180 transition-transform duration-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a10 10 0 1 0 10 10"/>
+                                <path d="M12 12a5 5 0 1 0-5-5"/>
+                                <path d="M12 12a2 2 0 1 0 2 2"/>
+                                <path d="M22 2l-5 5"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-xl sm:text-2xl font-black tracking-wider bg-gradient-to-l from-white via-purple-200 to-cyan-300 bg-clip-text text-transparent">
+                            VORTEX CITY
+                        </span>
+                        <span class="block text-[11px] font-bold text-cyan-400 tracking-widest uppercase -mt-1">FiveM Roleplay</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل السريع (سطح المكتب) -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2 bg-white/[0.03] border border-white/5 px-3 py-1.5 rounded-2xl">
+                    <a href="#home" class="px-4 py-2 rounded-xl text-sm font-bold text-white hover:bg-white/5 transition">الرئيسية</a>
+                    <button onclick="selectCategoryFromNav('general')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">القوانين العامة</button>
+                    <button onclick="selectCategoryFromNav('crime')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">قوانين الإجرام</button>
+                    <button onclick="selectCategoryFromNav('gov')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">الشرطة والإسعاف</button>
+                    <button onclick="selectCategoryFromNav('safezones')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition">المناطق الآمنة</button>
+                </nav>
+
+                <!-- زر الديسكورد + قائمة الجوال -->
+                <div class="flex items-center gap-3">
+                    <a href="https://discord.gg/bu9vpkgrY" target="_blank" rel="noopener noreferrer" onclick="handleServerLink()" class="flex items-center gap-2 bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-[0_0_20px_rgba(88,101,242,0.4)] hover:shadow-[0_0_25px_rgba(88,101,242,0.6)] transition-all active:scale-95">
+                        <i class="fa-brands fa-discord text-lg"></i>
+                        <span class="hidden sm:inline">رابط السيرفر</span>
+                    </a>
+                    <!-- زر قائمة الجوال -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0c0e17]/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold bg-white/5 text-white">الرئيسية</a>
+            <button onclick="selectCategoryFromNav('general'); toggleMobileMenu()" class="w-full text-right px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">القوانين العامة (RP)</button>
+            <button onclick="selectCategoryFromNav('crime'); toggleMobileMenu()" class="w-full text-right px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">قوانين الإجرام والسرقات</button>
+            <button onclick="selectCategoryFromNav('gov'); toggleMobileMenu()" class="w-full text-right px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">قوانين الشرطة والإسعاف</button>
+            <button onclick="selectCategoryFromNav('safezones'); toggleMobileMenu()" class="w-full text-right px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5">قوانين المناطق الآمنة</button>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="relative z-10 pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto text-center">
+            <!-- شارة حالة السيرفر المباشرة -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md mb-8 shadow-lg">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-slate-200"></span>
+                <span class="text-white/20">|</span>
+                <span class="text-xs sm:text-sm font-extrabold text-cyan-400" dir="ltr"></span>
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-tight mb-6">
+                مرحباً بك في
+                <span class="block sm:inline bg-gradient-to-l from-purple-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(139,92,246,0.3)]">
+                    Vortex City
+                </span>
+            </h1>
+
+            <!-- الوصف -->
+            <p class="max-w-2xl mx-auto text-base sm:text-xl text-slate-400 font-tajawal leading-relaxed mb-10">
+                تجربة حياة واقعية متكاملة في عالم <span class="text-white font-bold">FiveM</span>. التزامك بقوانين المدينة ودستور الرول بلاي يضمن لك وللجميع تجربة لعب احترافية وممتعة خالية من المخالفات.
+            </p>
+
+            <!-- أزرار التفاعل (رابط السيرفر + القوانين) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <!-- زر رابط السيرفر (نسخ وفتح الديسكورد) -->
+                <a href="" target="_blank" rel="noopener noreferrer" onclick="handleServerLink()" class="w-full sm:w-auto group relative flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-l from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-extrabold text-base shadow-[0_0_30px_rgba(139,92,246,0.4)] hover:shadow-[0_0_40px_rgba(6,182,212,0.5)] transition-all duration-300 active:scale-95">
+                    <i class="fa-brands fa-discord text-xl text-cyan-200"></i>
+                    <span> تصفح المتجر</span>
+                    <span class="bg-black/30 px-2.5 py-1 rounded-lg text-xs font-mono text-cyan-200 border border-white/10" dir="ltr"> قريبا </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs text-white/80 group-hover:scale-110 transition-transform"></i>
+                </a>
+
+                <!-- زر الانتقال السريع للقوانين -->
+                <a href="#rules-hub" class="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-purple-500/40 text-white font-bold text-base transition-all active:scale-95">
+                    <i class="fa-solid fa-book-open text-purple-400"></i>
+                    <span>تصفح  القوانين</span>
+                </a>
+            </div>
+
+            <!-- إحصائيات سريعة تحت الهيرو -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto mt-16">
+                <div class="bg-[#11131f]/70 backdrop-blur-md border border-white/5 rounded-2xl p-4">
+                    <div class="text-2xl font-black text-purple-400 mb-1">+45</div>
+                    <div class="text-xs font-semibold text-slate-400">قانون مفصل وواضح</div>
+                </div>
+                <div class="bg-[#11131f]/70 backdrop-blur-md border border-white/5 rounded-2xl p-4">
+                    <div class="text-2xl font-black text-cyan-400 mb-1">24/7</div>
+                    <div class="text-xs font-semibold text-slate-400">رقابة إدارية متواصلة</div>
+                </div>
+                <div class="bg-[#11131f]/70 backdrop-blur-md border border-white/5 rounded-2xl p-4">
+                    <div class="text-2xl font-black text-fuchsia-400 mb-1">100%</div>
+                    <div class="text-xs font-semibold text-slate-400">رول بلاي جاد وواقعي</div>
+                </div>
+                <div class="bg-[#11131f]/70 backdrop-blur-md border border-white/5 rounded-2xl p-4">
+                    <div class="text-2xl font-black text-emerald-400 mb-1">60 FPS</div>
+                    <div class="text-xs font-semibold text-slate-400">سيرفر مستقر وسلس</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- مركز القوانين التفاعلي (Rules Hub) -->
+    <main id="rules-hub" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+        
+        <!-- رأس القسم + شريط البحث الفوري -->
+        <div class="bg-[#11131f]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 mb-8 shadow-2xl">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-cyan-400 text-xs font-extrabold uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>دستور مدينة فورتكس سيتي</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">قوانين السيرفر والأنظمة</h2>
+                    <p class="text-sm text-slate-400 mt-1">جهلك بالقانون لا يعفيك من العقوبة — اقرأ القوانين بعناية قبل دخول المدينة.</p>
+                </div>
+
+                <!-- مربع البحث المباشر -->
+                <div class="relative w-full lg:w-96">
+                    <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        oninput="handleSearch(this.value)"
+                        placeholder="ابحث عن قانون (مثال: RDM، رهائن، مطاردة...)" 
+                        class="w-full bg-[#08090e] border border-white/10 focus:border-cyan-500 rounded-2xl py-3.5 pr-11 pl-10 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition-all"
+                    >
+                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- أزرار التبويبات (Category Tabs) -->
+            <div class="flex flex-wrap gap-2.5" id="category-tabs">
+                <button onclick="setCategory('all')" data-cat="all" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-l from-purple-600 to-cyan-600 text-white shadow-lg">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>جميع القوانين</span>
+                    <span id="count-all" class="bg-black/30 px-2 py-0.5 rounded-md text-xs">0</span>
+                </button>
+                <button onclick="setCategory('general')" data-cat="general" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5">
+                    <i class="fa-solid fa-scale-balanced text-purple-400"></i>
+                    <span>القوانين العامة (RP)</span>
+                    <span id="count-general" class="bg-white/10 px-2 py-0.5 rounded-md text-xs">0</span>
+                </button>
+                <button onclick="setCategory('crime')" data-cat="crime" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5">
+                    <i class="fa-solid fa-mask text-rose-400"></i>
+                    <span>الإجرام والسرقات</span>
+                    <span id="count-crime" class="bg-white/10 px-2 py-0.5 rounded-md text-xs">0</span>
+                </button>
+                <button onclick="setCategory('gov')" data-cat="gov" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5">
+                    <i class="fa-solid fa-shield-cat text-cyan-400"></i>
+                    <span>الشرطة والإسعاف</span>
+                    <span id="count-gov" class="bg-white/10 px-2 py-0.5 rounded-md text-xs">0</span>
+                </button>
+                <button onclick="setCategory('safezones')" data-cat="safezones" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5">
+                    <i class="fa-solid fa-dove text-emerald-400"></i>
+                    <span>المناطق الآمنة</span>
+                    <span id="count-safezones" class="bg-white/10 px-2 py-0.5 rounded-md text-xs">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- تنبيه جدول أعداد السرقات السريع (يظهر عند اختيار الكل أو الإجرام) -->
+        <div id="heist-table-card" class="bg-gradient-to-l from-rose-950/30 via-[#11131f] to-[#11131f] border border-rose-500/20 rounded-3xl p-6 mb-8">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/20 flex items-center justify-center text-rose-400">
+                    <i class="fa-solid fa-vault text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-white">جدول أعداد السرقات والرهائن المسموحة</h3>
+                    <p class="text-xs text-slate-400">الحد الأدنى والأقصى للمجرمين والرهائن لكل عملية سرقة في المدينة</p>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse text-sm">
+                    <thead>
+                        <tr class="border-b border-white/10 text-slate-400 text-xs">
+                            <th class="py-3 px-4 font-bold">نوع السرقة</th>
+                            <th class="py-3 px-4 font-bold">عدد المجرمين</th>
+                            <th class="py-3 px-4 font-bold">الحد الأقصى للرهائن</th>
+                            <th class="py-3 px-4 font-bold">الشرطة المطلوبة</th>
+                            <th class="py-3 px-4 font-bold">التدخل الخارجي</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5 text-slate-200">
+                        <tr class="hover:bg-white/[0.02]">
+                            <td class="py-3 px-4 font-bold text-amber-400"><i class="fa-solid fa-store ml-2"></i>سرقة بقالة</td>
+                            <td class="py-3 px-4">1 - 3 مجرمين</td>
+                            <td class="py-3 px-4">2 رهائن كحد أقصى</td>
+                            <td class="py-3 px-4">3 عساكر</td>
+                            <td class="py-3 px-4 text-rose-400 font-semibold">ممنوع</td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.02]">
+                            <td class="py-3 px-4 font-bold text-cyan-400"><i class="fa-solid fa-gem ml-2"></i>محل المجوهرات</td>
+                            <td class="py-3 px-4">3 - 5 مجرمين</td>
+                            <td class="py-3 px-4">3 رهائن كحد أقصى</td>
+                            <td class="py-3 px-4">5 عساكر</td>
+                            <td class="py-3 px-4 text-amber-400 font-semibold">مسموح (1 خارجي ضمن العدد)</td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.02]">
+                            <td class="py-3 px-4 font-bold text-purple-400"><i class="fa-solid fa-building-columns ml-2"></i>البنك الصغير (Fleeca)</td>
+                            <td class="py-3 px-4">3 - 6 مجرمين</td>
+                            <td class="py-3 px-4">4 رهائن كحد أقصى</td>
+                            <td class="py-3 px-4">6 عساكر</td>
+                            <td class="py-3 px-4 text-amber-400 font-semibold">مسموح (2 خارجي ضمن العدد)</td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.02]">
+                            <td class="py-3 px-4 font-bold text-rose-400"><i class="fa-solid fa-landmark ml-2"></i>البنك المركزي (Pacific)</td>
+                            <td class="py-3 px-4">6 - 10 مجرمين</td>
+                            <td class="py-3 px-4">6 رهائن كحد أقصى</td>
+                            <td class="py-3 px-4">9 عساكر</td>
+                            <td class="py-3 px-4 text-emerald-400 font-semibold">مسموح (3 خارجي ضمن العدد)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- حاوية عرض بطاقات القوانين (Rules Container) -->
+        <div id="rules-container" class="space-y-4">
+            <!-- يتم توليد البطاقات تلقائياً عبر الجافاسكربت -->
+        </div>
+
+        <!-- رسالة عدم وجود نتائج بحث -->
+        <div id="no-results" class="hidden text-center py-16 bg-[#11131f]/60 border border-white/5 rounded-3xl">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/5 flex items-center justify-center text-slate-400 text-2xl">
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">لم يتم العثور على قوانين مطابقة</h3>
+            <p class="text-sm text-slate-400 mb-6">جرب البحث بكلمة مفتاحية أخرى أو تصفح جميع الأقسام.</p>
+            <button onclick="clearSearch(); setCategory('all')" class="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold transition">
+                إظهار جميع القوانين
+            </button>
+        </div>
+
+    </main>
+
+    <!-- قسم إرشادات الرول بلاي والتبليغ (RP Etiquette & Reporting) -->
+    <section class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+        <div class="text-center mb-10">
+            <span class="text-xs font-extrabold text-purple-400 uppercase tracking-widest">إرشادات هامة للاعبين</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">كيف تحافظ على جودة الرول بلاي؟</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- بطاقة 1 -->
+            <div class="bg-[#11131f]/80 backdrop-blur-md border border-white/10 hover:border-purple-500/40 rounded-3xl p-6 transition-all group">
+                <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-video"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-white mb-2">التصوير المستمر (Clip)</h3>
+                <p class="text-sm text-slate-400 font-tajawal leading-relaxed">
+                    احرص دائماً على تشغيل برنامج تصوير الشاشة (مثل NVIDIA ShadowPlay أو Medal) لحفظ آخر 5 دقائق. لن يتم قبول أي شكوى في الديسكورد بدون دليل فيديو واضح بصوتك وصوت الطرف الآخر.
+                </p>
+            </div>
+
+            <!-- بطاقة 2 -->
+            <div class="bg-[#11131f]/80 backdrop-blur-md border border-white/10 hover:border-cyan-500/40 rounded-3xl p-6 transition-all group">
+                <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-theater-masks"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-white mb-2">أكمل السيناريو أولاً</h3>
+                <p class="text-sm text-slate-400 font-tajawal leading-relaxed">
+                    إذا قام لاعب آخر بمخالفة قانون أثناء السيناريو، <span class="text-white font-bold">لا توقف التمثيل</span> ولا تخرج من الشخصية (OOC). أكمل السيناريو للنهاية ثم افتح تذكرة (Ticket) في الديسكورد.
+                </p>
+            </div>
+
+            <!-- بطاقة 3 -->
+            <div class="bg-[#11131f]/80 backdrop-blur-md border border-white/10 hover:border-emerald-500/40 rounded-3xl p-6 transition-all group">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-white mb-2">جودة المايكروفون</h3>
+                <p class="text-sm text-slate-400 font-tajawal leading-relaxed">
+                    التواصل الصوتي هو أساس المتعة في Vortex City. تأكد من خلو المايك من التشويش المزعج، والتزم بالحديث داخل إطار الشخصية وتجنب المصطلحات التقنية (مثل: بند، ديسكورد، ريبورت).
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="relative z-10 border-t border-white/10 bg-[#06070b]/90 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-right">
+                    <div class="flex items-center justify-center md:justify-start gap-2.5 mb-2">
+                        <span class="text-xl font-black bg-gradient-to-l from-purple-400 to-cyan-400 bg-clip-text text-transparent">VORTEX CITY RP</span>
+                    </div>
+                    <p class="text-xs text-slate-400 max-w-md">
+                        جميع القوانين قابلة للتعديل والتحديث من قبل إدارة السيرفر في أي وقت لضمان مصلحة المجتمع وجودة اللعب.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-slate-300">
+                    <a href="#home" class="hover:text-cyan-400 transition">الرئيسية</a>
+                    <span class="text-white/10">•</span>
+                    <a href="#rules-hub" class="hover:text-cyan-400 transition">القوانين</a>
+                    <span class="text-white/10">•</span>
+                    <a href="https://discord.gg/bu9vpkgrY" target="_blank" rel="noopener noreferrer" onclick="handleServerLink()" class="hover:text-cyan-400 transition">رابط السيرفر</a>
+                    <span class="text-white/10">•</span>
+                    <a href="https://discord.gg/bu9vpkgrY" target="_blank" rel="noopener noreferrer" onclick="handleServerLink()" class="hover:text-purple-400 transition">الديسكورد</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-white/5 text-center text-xs text-slate-500">
+                &copy; 2026 Vortex City Roleplay. جميع الحقوق محفوظة. غير تابع لشركة Rockstar Games أو Take-Two Interactive.
+            </div>
+        </div>
+    </footer>
+
+    <!-- البيانات والمنطق البرمجي (JavaScript) -->
+    <script>
+        // قاعدة بيانات قوانين سيرفر Vortex City
+        const rulesData = [
+            // --- القوانين العامة (General Rules) ---
+            {
+                id: 'GEN-01',
+                code: 'RDM',
+                category: 'general',
+                categoryLabel: 'القوانين العامة',
+                title: 'القتل العشوائي (Random Deathmatch)',
+                summary: 'يُمنع منعاً باتاً قتل أو إطلاق النار على أي لاعب دون وجود سبب مقنع وسيناريو رول بلاي واضح يسبق ذلك.',
+                details: 'يجب أن يكون هناك تواصل كلامي وتهديد واضح ومبرر درامي كافٍ قبل استخدام القوة المميتة. الاستفزاز البسيط أو الحوادث المرورية العادية لا تُعد مبرراً للقتل.',
+                example: 'مثال مخالف: رؤية شخص يقف في الشارع وإطلاق النار عليه فوراً دون أي حوار أو عداوة سابقة.',
+                penalty: 'باند مؤقت 3 أيام - باند نهائي',
+                penaltyLevel: 'high'
+            },
+            {
+                id: 'GEN-02',
+                code: 'VDM',
+                category: 'general',
+                categoryLabel: 'القوانين العامة',
+                title: 'الدهس العشوائي (Vehicle Deathmatch)',
+                summary: 'يُمنع استخدام المركبة كسلاح لدهس اللاعبين أو صدم مركباتهم بشكل متعمد وعشوائي.',
+                details: 'المركبات مخصصة للتنقل والهروب وليست أداة للقتل. في حال دهست شخصاً عن طريق الخطأ، يجب عليك التوقف والاطمئنان عليه وطلب الإسعاف إذا لزم الأمر.',
+                example: 'مثال مخالف: القيادة بسرعة عالية على الرصيف لدهس مجموعة من اللاعبين أو صدم سيارة الشرطة عمداً دون مبرر.',
+                penalty: 'باند مؤقت 3 أيام',
+                penaltyLevel: 'high'
+            },
+            {
+                id: 'GEN-03',
+                code: 'META',
+                category: 'general',
+                categoryLabel: 'القوانين العامة',
+                title: 'الميتا قيمنق (Meta Gaming)',
+                summary: 'يُمنع استخدام أي معلومات حصلت عليها من خارج اللعبة (مثل البثوث المباشرة، الديسكورد) داخل شخصيتك في المدينة.',
+                details: 'يجب أن تتصرف بناءً على ما تراه وتسمعه شخصيتك داخل اللعبة فقط. متابعة البثوث (Stream Sniping) أثناء اللعب تُعد من أشد المخالفات.',
+                example: 'مثال مخالف: مشاهدة بث مباشر لشرطي لمعرفة مكان المداهمة أو مكان اختباء مجرم ثم التوجه للموقع.',
+                penalty: 'باند مؤقت 7 أيام - باند نهائي',
+                penaltyLevel: 'high'
+            },
+            {
+                id: 'GEN-04',
+                code: 'POWER',
+                category: 'general',
+                categoryLabel: 'القوانين العامة',
+                title: 'الباور قيمنق (Power Gaming)',
+                summary: 'يُمنع القيام بأفعال خارقة للطبيعة وغير واقعية، أو إجبار لاعب آخر على سيناريو دون إعطائه فرصة للرد.',
+                details: 'الالتزام بفيزياء الواقع وقدرات الإنسان الطبيعية. لا يمكنك القفز بسيارة رياضية من فوق جبل وإكمال القيادة وكأن شيئاً لم يحدث.',
+                example: 'مثال مخالف: التحدث بالراديو وأنت مقيد اليدين، أو إلقاء شخص في البحر دون تمكينه من المقاومة.',
+                penalty: 'تحذير إداري - باند 24 ساعة',
+                penaltyLevel: 'medium'
+            },
+            {
+                id: 'GEN-05',
+                code: 'FEAR RP',
+                category: 'general',
+                categoryLabel: 'القوانين العامة',
+                title: 'تقدير الحياة (Fear RP)',
+                summary: 'يجب عليك إظهار الخوف الحقيقي على حياة شخصيتك عند تعرضك للتهديد بسلاح ناري أو أبيض.',
+                details: 'إذا كان هناك سلاح موجه نحوك بشكل مباشر، يُمنع إخراج سلاحك أو محاولة الهروب أو الاستهزاء بالخاطف. نفّذ الأوامر للحفاظ على حياتك.',
+                example: 'مثال مخالف: 3 مسلحين يوجهون أسلحتهم نحوك فتقوم بإخراج مسدسك ومحاولة إطلاق النار عليهم.',
+                penalty: 'تحذير إداري - باند 48 ساعة',
+                penaltyLevel: 'medium'
+            },
+            {
+                id: 'GEN-06',
+                code: 'NLR',
+                category: 'general',
+                categoryLabel: 'القوانين العامة',
+                title: 'قانون الحياة الجديدة (New Life Rule)',
+                summary: 'في حال تعرضت للإغماء الكامل وتم نقلك للمستشفى أو عملت Respawn، فإنك تنسى تماماً تفاصيل الحادثة ومن قتلك.',
+                details: 'يُمنع العودة إلى موقع الاشتباك أو السيناريو السابق لمدة لا تقل عن 15 دقيقة، ولا يحق لك الانتقام أو الإبلاغ عن الشخص الذي أسقطك.',
+                example: 'مثال مخالف: الاستيقاظ في المستشفى والذهاب فوراً إلى مركز الشرطة للإبلاغ عن الشخص الذي قتلك.',
+                penalty: 'تحذير إداري - باند 24 ساعة',
+                penaltyLevel: 'medium'
+            },
+            {
+                id: 'GEN-07',
+                code: 'CLOG',
+                category: 'general',
+                categoryLabel: 'القوانين العامة',
+                title: 'فصل السيرفر وقت السيناريو (Combat Logging)',
+                summary: 'يُمنع الخروج من السيرفر (F8 Quit) أثناء وجود سيناريو قائم أو مطاردة أو بعد سقوطك ميتاً لتجنب الخسارة أو السجن.',
+                details: 'في حال فصل الإنترنت أو اللعبة بشكل مفاجئ (Crash)، يجب عليك فوراً الدخول إلى روم المشاكل التقنية في الديسكورد وإبلاغ الإدارة والطرف الآخر للعودة للسيناريو.',
+                example: 'مثال مخالف: إغلاق اللعبة فور قيام الشرطة بمسكك وبحوزتك ممنوعات.',
+                penalty: 'باند مؤقت 5 أيام',
+                penaltyLevel: 'high'
+            },
+            {
+                id: 'GEN-08',
+                code: 'RESPECT',
+                category: 'general',
+                categoryLabel: 'القوانين العامة',
+                title: 'الاحترام العام ومنع العنصرية والسب',
+                summary: 'الاحترام المتبادل واجب بين جميع اللاعبين والإداريين. يُمنع القذف، السب، العنصرية، أو التطرق للأمور الدينية والسياسية.',
+                details: 'نحن هنا للاستمتاع وتكوين مجتمع راقٍ. أي إساءة شخصية خارج إطار الشخصية (OOC) ستُقابل بعقوبة صارمة وفورية.',
+                example: 'مثال مخالف: شتم لاعب آخر بألفاظ نابية أو التهجم على الطاقم الإداري.',
+                penalty: 'باند نهائي (بدون نقاش)',
+                penaltyLevel: 'high'
+            },
+
+            // --- قوانين الإجرام والسرقات (Crime & Heists) ---
+            {
+                id: 'CRM-01',
+                code: 'HOSTAGE',
+                category: 'crime',
+                categoryLabel: 'الإجرام والسرقات',
+                title: 'شروط أخذ الرهائن والاتفاق المسبق',
+                summary: 'يُمنع منعاً باتاً الاتفاق مع صديقك أو عضو من عصابتك ليكون رهينة وهمية في السرقة.',
+                details: 'يجب أن يكون الرهينة مواطناً عشوائياً لا تربطك به أي علاقة بالسيناريو. كما يُمنع قتل الرهينة إذا التزمت الشرطة بجميع مطالبك المعقولة.',
+                example: 'مثال مخالف: الطلب من زميلك في العصابة أن يقف أمام البنك لتخطفه وتستخدمه كرهينة.',
+                penalty: 'باند مؤقت 3 أيام + سحب الغنائم',
+                penaltyLevel: 'high'
+            },
+            {
+                id: 'CRM-02',
+                code: 'NEGOTIATE',
+                category: 'crime',
+                categoryLabel: 'الإجرام والسرقات',
+                title: 'الالتزام بالتفاوض ومنع الغدر',
+                summary: 'يجب إعطاء الشرطة فرصة كافية للوصول والتفاوض، ويُمنع إطلاق النار أثناء سير المفاوضات.',
+                details: 'بعد انتهاء التفاوض والاتفاق على الشروط (مثل الخروج الآمن مقابل الرهائن)، يجب إعطاء مهلة 5 ثوانٍ بعد ركوب السيارات قبل بدء أي إطلاق نار.',
+                example: 'مثال مخالف: إطلاق النار على المفاوض الشرطي بمجرد دخوله لباب البنك.',
+                penalty: 'تحذير إداري - باند 48 ساعة',
+                penaltyLevel: 'medium'
+            },
+            {
+                id: 'CRM-03',
+                code: 'GANGS',
+                category: 'crime',
+                categoryLabel: 'الإجرام والسرقات',
+                title: 'قوانين العصابات والتحالفات',
+                summary: 'يُمنع تحالف عصابتين معاً في سرقة واحدة أو في هجوم مشترك ضد الشرطة أو عصابة ثالثة.',
+                details: 'يجب الالتزام بالزي الرسمي ولون العصابة المعتمد أثناء تنفيذ العمليات الإجرامية وحروب العصابات لسهولة التمييز في الرول بلاي.',
+                example: 'مثال مخالف: اجتماع 12 شخصاً من عصابتين مختلفتين لمداهمة مركز الشرطة.',
+                penalty: 'تحذير للعصابة - باند للمشاركين',
+                penaltyLevel: 'medium'
+            },
+            {
+                id: 'CRM-04',
+                code: 'ROBBERY',
+                category: 'crime',
+                categoryLabel: 'الإجرام والسرقات',
+                title: 'قوانين السرقة والتشليح في الشوارع',
+                summary: 'يُمنع سرقة المواطنين الجدد أو سرقة الموظفين أثناء تأدية عملهم الرسمي (مثل سائق الشاحنة، عامل النظافة).',
+                details: 'عند سرقة مواطن في منطقة غير آمنة، يُمنع إجباره على سحب أمواله من الصراف الآلي (ATM) أو تحويل رصيده البنكي.',
+                example: 'مثال مخالف: تهديد مواطن بالسلاح وإجباره على الذهاب للبنك وتحويل كامل رصيده لك.',
+                penalty: 'باند مؤقت 3 أيام + إرجاع المسروقات',
+                penaltyLevel: 'high'
+            },
+
+            // --- قوانين الشرطة والإسعاف (Government / Police & EMS) ---
+            {
+                id: 'GOV-01',
+                code: 'POLICE-01',
+                category: 'gov',
+                categoryLabel: 'الشرطة والإسعاف',
+                title: 'حياة الرهائن أولوية قصوى للشرطة',
+                summary: 'يجب على رجال الأمن الحفاظ على سلامة الرهائن وتلبية مطالب المجرمين المنطقية لضمان خروج الرهائن سالمين.',
+                details: 'يُمنع اقتحام موقع السرقة طالما يوجد رهائن بالداخل إلا في حال قام المجرمون بقتل رهينة أو انتهاك شروط التفاوض بشكل صريح.',
+                example: 'مثال مخالف: إطلاق الغاز المسيل للدموع واقتحام البنك وبداخله 3 رهائن تحت تهديد السلاح.',
+                penalty: 'فصل من القطاع + تحذير إداري',
+                penaltyLevel: 'high'
+            },
+            {
+                id: 'GOV-02',
+                code: 'PIT-RULE',
+                category: 'gov',
+                categoryLabel: 'الشرطة والإسعاف',
+                title: 'قوانين المطاردة والصدم التكتيكي (PIT)',
+                summary: 'يُمنع استخدام مناورة الصدم التكتيكي (PIT) إلا بعد مرور 5 دقائق من المطاردة وبأمر من قائد الميدان.',
+                details: 'يُمنع تنفيذ مناورة PIT إذا كانت سرعة المركبات تتجاوز 140 كم/ساعة، أو داخل الأنفاق، أو فوق الجسور العالية لتجنب الحوادث القاتلة غير الواقعية.',
+                example: 'مثال مخالف: صدم سيارة الهارب بقوة فور بداية المطاردة بسرعة 200 كم/ساعة.',
+                penalty: 'إنذار وظيفي - سحب رخصة القيادة العسكرية',
+                penaltyLevel: 'low'
+            },
+            {
+                id: 'GOV-03',
+                code: 'CORRUPT',
+                category: 'gov',
+                categoryLabel: 'الشرطة والإسعاف',
+                title: 'منع الفساد الإداري وتسريب الأسلحة',
+                summary: 'يُمنع منعاً باتاً على منسوبي الشرطة والإسعاف بيع أو إعطاء الأسلحة والمعدات الحكومية للمواطنين أو العصابات.',
+                details: 'الفساد الوظيفي (Corrupt Cop) ممنوع نهائياً في السيرفر إلا بموافقة خطية مسبقة من الإدارة العليا لسيناريو محدد.',
+                example: 'مثال مخالف: أخذ سلاح شرطي من المخزن وإعطائه لصديقك المجرم.',
+                penalty: 'باند نهائي + تصفير الحساب',
+                penaltyLevel: 'high'
+            },
+            {
+                id: 'GOV-04',
+                code: 'EMS-01',
+                category: 'gov',
+                categoryLabel: 'الشرطة والإسعاف',
+                title: 'قوانين المسعفين والحيادية التامة',
+                summary: 'المسعف جهة محايدة تماماً، يُمنع خطفه أو قتله، كما يجب عليه إنعاش جميع المصابين بعد انتهاء الاشتباك.',
+                details: 'لا يجوز للمسعف الدخول إلى منطقة إطلاق نار نشطة (Active Shootout) إلا بعد أن تعلن الشرطة تأمين الموقع بالكامل.',
+                example: 'مثال مخالف: دخول المسعف وسط تبادل إطلاق النار لإنعاش أحد المجرمين.',
+                penalty: 'تحذير إداري - فصل من الصحة',
+                penaltyLevel: 'medium'
+            },
+
+            // --- قوانين المناطق الآمنة (Safe Zones) ---
+            {
+                id: 'SAFE-01',
+                code: 'SAFE-ZONE',
+                category: 'safezones',
+                categoryLabel: 'المناطق الآمنة',
+                title: 'قائمة المناطق الآمنة في المدينة',
+                summary: 'المناطق الآمنة هي أماكن محمية بالكاميرات والحراسة المشددة، ويُمنع فيها أي عمل إجرامي أو تخريبي.',
+                details: 'تشمل المناطق الآمنة: المستشفى الرئيسي، مراكز الشرطة، الكراجات العامة، معارض السيارات، المطاعم الكبرى، ومقر التوظيف.',
+                example: 'مثال مخالف: سرقة سيارة مواطن من داخل كراج الحديقة العامة أو خطفه من أمام المستشفى.',
+                penalty: 'باند مؤقت 48 ساعة',
+                penaltyLevel: 'high'
+            },
+            {
+                id: 'SAFE-02',
+                code: 'NO-CAMP',
+                category: 'safezones',
+                categoryLabel: 'المناطق الآمنة',
+                title: 'منع الترصد والهروب إلى المناطق الآمنة',
+                summary: 'يُمنع الهروب إلى منطقة آمنة أثناء مطاردة أو اشتباك للاحتماء بها، كما يُمنع الترصد للاعبين عند مخارج المناطق الآمنة.',
+                details: 'إذا كنت في مطاردة مع عصابة أو شرطة، دخولك للمستشفى أو مركز الشرطة للاحتماء يُعد مخالفة لقانون المناطق الآمنة.',
+                example: 'مثال مخالف: الانتظار خارج باب المستشفى مباشرة لخطف لاعب فور خروجه من العلاج.',
+                penalty: 'تحذير إداري - باند 24 ساعة',
+                penaltyLevel: 'medium'
+            }
+        ];
+
+        let currentCategory = 'all';
+        let currentSearch = '';
+
+        // تهيئة العدادات وعرض القوانين عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCategoryCounts();
+            renderRules();
+        });
+
+        // تحديث أعداد القوانين في الأزرار
+        function updateCategoryCounts() {
+            document.getElementById('count-all').textContent = rulesData.length;
+            document.getElementById('count-general').textContent = rulesData.filter(r => r.category === 'general').length;
+            document.getElementById('count-crime').textContent = rulesData.filter(r => r.category === 'crime').length;
+            document.getElementById('count-gov').textContent = rulesData.filter(r => r.category === 'gov').length;
+            document.getElementById('count-safezones').textContent = rulesData.filter(r => r.category === 'safezones').length;
+        }
+
+        // تغيير القسم النشط
+        function setCategory(category) {
+            currentCategory = category;
+
+            // تحديث مظهر الأزرار
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-gradient-to-l from-purple-600 to-cyan-600 text-white shadow-lg';
+                } else {
+                    btn.className = 'tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5';
+                }
+            });
+
+            // إظهار أو إخفاء جدول السرقات حسب التبويب
+            const heistTable = document.getElementById('heist-table-card');
+            if (category === 'all' || category === 'crime') {
+                heistTable.classList.remove('hidden');
+            } else {
+                heistTable.classList.add('hidden');
+            }
+
+            renderRules();
+        }
+
+        // الانتقال للقسم من القائمة العلوية
+        function selectCategoryFromNav(category) {
+            setCategory(category);
+            document.getElementById('rules-hub').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // معالجة البحث المباشر
+        function handleSearch(query) {
+            currentSearch = query.trim().toLowerCase();
+            const clearBtn = document.getElementById('clear-search');
+            
+            if (currentSearch.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            renderRules();
+        }
+
+        // مسح البحث
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            handleSearch('');
+            input.focus();
+        }
+
+        // تحديد لون شارة العقوبة
+        function getPenaltyBadgeStyle(level) {
+            switch (level) {
+                case 'high':
+                    return 'bg-rose-500/15 text-rose-400 border-rose-500/30';
+                case 'medium':
+                    return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+                default:
+                    return 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30';
+            }
+        }
+
+        // رسم وعرض بطاقات القوانين
+        function renderRules() {
+            const container = document.getElementById('rules-container');
+            const noResults = document.getElementById('no-results');
+
+            const filtered = rulesData.filter(rule => {
+                const matchesCategory = currentCategory === 'all' || rule.category === currentCategory;
+                const matchesSearch = currentSearch === '' ||
+                    rule.title.toLowerCase().includes(currentSearch) ||
+                    rule.code.toLowerCase().includes(currentSearch) ||
+                    rule.summary.toLowerCase().includes(currentSearch) ||
+                    rule.details.toLowerCase().includes(currentSearch) ||
+                    rule.categoryLabel.toLowerCase().includes(currentSearch);
+
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+
+            container.innerHTML = filtered.map((rule) => `
+                <div class="group bg-[#11131f]/80 hover:bg-[#141726] backdrop-blur-md border border-white/10 hover:border-purple-500/40 rounded-2xl transition-all duration-300 overflow-hidden shadow-lg">
+                    <!-- رأس البطاقة (قابل للضغط للتوسيع) -->
+                    <div onclick="toggleAccordion('${rule.id}')" class="p-5 sm:p-6 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 select-none">
+                        <div class="flex items-start sm:items-center gap-4">
+                            <!-- شارة الكود (Code Badge) -->
+                            <div class="shrink-0 px-3 py-1.5 rounded-xl bg-gradient-to-br from-purple-600/20 to-cyan-500/20 border border-purple-500/30 text-cyan-300 font-mono font-extrabold text-xs sm:text-sm tracking-wider">
+                                ${rule.code}
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-cyan-300 transition-colors">
+                                        ${rule.title}
+                                    </h3>
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-white/5 text-slate-400">
+                                        ${rule.categoryLabel}
+                                    </span>
+                                </div>
+                                <p class="text-sm text-slate-400 font-tajawal leading-relaxed">
+                                    ${rule.summary}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- العقوبة + أيقونة التوسيع -->
+                        <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/5">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-bold ${getPenaltyBadgeStyle(rule.penaltyLevel)}">
+                                <i class="fa-solid fa-gavel text-[10px]"></i>
+                                ${rule.penalty}
+                            </span>
+                            <div id="icon-${rule.id}" class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-slate-400 group-hover:text-white transition-transform duration-300">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- التفاصيل الإضافية (Accordion Body) -->
+                    <div id="body-${rule.id}" class="hidden px-5 sm:px-6 pb-6 pt-2 border-t border-white/5 bg-black/20">
+                        <div class="space-y-3 text-sm font-tajawal">
+                            <div class="text-slate-300 leading-relaxed">
+                                <span class="font-bold text-white block mb-1"><i class="fa-solid fa-circle-info text-cyan-400 ml-1.5"></i>الشرح التفصيلي:</span>
+                                ${rule.details}
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-rose-500/5 border border-rose-500/20 text-rose-200/90 text-xs sm:text-sm">
+                                <i class="fa-solid fa-triangle-exclamation text-rose-400 ml-1.5"></i>
+                                ${rule.example}
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <span class="text-xs text-slate-500 font-mono">ID: ${rule.id}</span>
+                                <button onclick="copyRuleText('${rule.code}', '${rule.title.replace(/'/g, "\\'")}', '${rule.summary.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-bold text-cyan-400 transition">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>نسخ نص القانون</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // فتح/إغلاق تفاصيل القانون
+        function toggleAccordion(id) {
+            const body = document.getElementById(`body-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            
+            if (body.classList.contains('hidden')) {
+                body.classList.remove('hidden');
+                icon.classList.add('rotate-180', 'bg-purple-600/30', 'text-white');
+            } else {
+                body.classList.add('hidden');
+                icon.classList.remove('rotate-180', 'bg-purple-600/30', 'text-white');
+            }
+        }
+
+        // فتح/إغلاق قائمة الجوال
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // نسخ وفتح رابط السيرفر (الديسكورد)
+        function handleServerLink() {
+            const link = 'https://discord.gg/bu9vpkgrY';
+            copyToClipboard(link);
+            showToast('تم نسخ رابط السيرفر!', 'جاري فتح ديسكورد Vortex City: discord.gg/bu9vpkgrY');
+        }
+
+        // نسخ نص قانون محدد
+        function copyRuleText(code, title, summary) {
+            const text = `[Vortex City RP] قانون (${code}) - ${title}: ${summary}`;
+            copyToClipboard(text);
+            showToast(`تم نسخ قانون ${code}`, 'يمكنك لصقه الآن في المحادثة أو التذكرة.');
+        }
+
+        // دالة نسخ متوافقة مع جميع المتصفحات والـ iFrames
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('فشل النسخ:', err);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // إظهار الإشعار المنبثق (Toast)
+        let toastTimeout;
+        function showToast(title, desc) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3500);
+        }
+    </script>
+</body>
